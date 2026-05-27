@@ -674,11 +674,12 @@
 <script>
 function checkPw(){
   var v = document.getElementById('pw-input').value;
-  var n=v.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)});
+  // 全角数字→半角、前後スペース除去
+  var n = v.trim().replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)});
   if(n === '1234'){
     document.getElementById('pw-overlay').remove();
   } else {
-    document.getElementById('pw-err').textContent = 'パスワードが違います';
+    document.getElementById('pw-err').textContent = 'パスワードが違います（半角で 1234 と入力）';
     document.getElementById('pw-input').value = '';
     document.getElementById('pw-input').focus();
   }
